@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>بصيرة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600&display=swap">
+<style>
+/* تخطيط: ترحيب كحلي، ثم ثلاثة أقسام متتابعة */
+:root{--bg:#f6f7fa;--card:#fff;--fg:#14203a;--mute:#5b6580;--line:#d9deea;--navy:#0f1f44;--gold:#c2a15a;--onnavy:#f4f1e8;--red:#b3362c;--amber:#9a6b00;--green:#24704a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1226;--card:#121c36;--fg:#e9ecf5;--mute:#9da8c4;--line:#27345a;--navy:#060d1f;--red:#ff8a7e;--amber:#f0c04c;--green:#6fd0a0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0a1226;--card:#121c36;--fg:#e9ecf5;--mute:#9da8c4;--line:#27345a;--navy:#060d1f;--red:#ff8a7e;--amber:#f0c04c;--green:#6fd0a0;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+.w{max-width:820px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.4}
+h1{font-size:4rem;color:var(--gold)}h2{font-size:1.7rem}h3{margin:0;font-size:1rem}p{margin:.4rem 0}
+.hero{background:var(--navy);color:var(--onnavy);padding-block:40px 32px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:2px solid var(--gold);z-index:5}
+nav .w{display:flex;gap:4px;flex-wrap:wrap;padding-block:6px}
+section{padding-block:36px 8px;scroll-margin-top:60px}
+button{font:inherit;font-weight:500;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 14px}
+button.p{background:var(--gold);border-color:var(--gold);color:#0f1f44}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-block:10px}
+textarea{width:100%;box-sizing:border-box;min-height:230px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.note{color:var(--mute);font-size:.88rem}
+.tag{display:inline-block;border:1px solid var(--gold);border-radius:4px;padding:0 10px;font-size:.82rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-block:10px;min-width:0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.grid .box{margin:0}
+ul{margin:6px 0;padding-inline-start:20px}
+.r{border-inline-start:6px solid var(--red)}.a{border-inline-start:6px solid var(--amber)}.g{border-inline-start:6px solid var(--green)}
+.r b{color:var(--red)}.a b{color:var(--amber)}.g b{color:var(--green)}
+label{display:flex;gap:10px;align-items:flex-start}label input{margin-top:8px;accent-color:var(--gold)}
+footer{padding-block:32px;border-top:1px solid var(--line);margin-top:32px}
+</style>
+<div dir="rtl" lang="ar">
+<header class="hero" id="home"><div class="w">
+<span class="tag">نموذج أولي · بيانات تجريبية</span>
+<h1>بصيرة</h1>
+<p>افهم العقد قبل أن توقّع: الحقائق والمبالغ والمخاطر في مكان واحد.</p>
+<p class="note" style="color:inherit;opacity:.8">للأفراد والمستهلكين، والموظفين الجدد، وأصحاب المشاريع الصغيرة.</p>
+<button class="p" data-go="analyze">ابدأ التحليل</button>
+</div></header>
+<nav aria-label="الأقسام"><div class="w"><button data-go="home">الترحيب</button><button data-go="analyze">محلل العقود</button><button data-go="radar">رادار المخاطر</button><button data-go="ask">قبل التوقيع</button></div></nav>
+<main class="w">
+<section id="analyze">
+<h2>محلل العقود الفوري</h2>
+<p class="note">العينة مؤلفة للتجربة ولا تمثل أمر شراء حقيقيًا. لا تلصق أسماء أشخاص أو أرقام هويات أو حسابات. التحليل يتم داخل صفحتك.</p>
+<textarea id="t" aria-label="نص العقد"></textarea>
+<div class="row"><button class="p" id="run">حلّل النص</button><button id="sample">عينة P000261 التجريبية</button><button id="clear">امسح</button></div>
+<p id="msg" class="note" role="status"></p>
+<div class="grid" id="facts"></div>
+</section>
+<section id="radar">
+<h2>رادار المخاطر</h2>
+<p class="note">التصنيف تجريبي ويعتمد على كلمات مفتاحية، فقد يفوته بند أو يخطئ فيه. ليس استشارة قانونية.</p>
+<div class="row" id="filters"></div>
+<div id="risks"></div>
+</section>
+<section id="ask">
+<h2>أسئلة ما قبل التوقيع</h2>
+<p class="note">علّم على ما حصلت على جوابه.</p>
+<p id="prog" role="status"></p>
+<div id="qs"></div>
+<h2 style="font-size:1.3rem;margin-top:20px">نقاط التفاوض</h2>
+<div id="pts"></div>
+<div class="row"><button class="p" id="copy">انسخ الأسئلة والنقاط</button></div>
+<p id="cm" class="note" role="status"></p>
+<textarea id="out" hidden readonly aria-label="النص للنسخ"></textarea>
+</section>
+<footer class="note">بصيرة، نموذج أولي. كل البيانات المعروضة تجريبية.</footer>
+</main></div>
+<script>
+const $=i=>document.getElementById(i);
+const SAMPLE=`أمر شراء تجريبي رقم P000261
+تاريخ الإصدار: 2026-12-01
+المورد: شركة المثال للتجهيزات (اسم تجريبي)
+البند: 10 أجهزة طابعة، سعر الوحدة 1,200 ريال
+الإجمالي قبل الضريبة: 12,000 ريال
+ضريبة القيمة المضافة 15%: 1,800 ريال
+الإجمالي شامل الضريبة: 13,800 ريال
+تدفع دفعة مقدمة 30% بمبلغ 4,140 ريال، وهي غير قابلة للاسترداد
+يسلّم المورد خلال 14 يومًا من تاريخ الأمر
+تطبق غرامة تأخير على المشتري 2% أسبوعيًا عند تأخر السداد
+يتجدد عقد الصيانة تلقائيًا كل سنة ما لم يتم الإلغاء قبل 30 يومًا
+يحق للمورد تعديل الأسعار دون إشعار
+الضمان سنة واحدة على عيوب التصنيع
+يتم الفحص والاستلام في مقر المشتري`;
+// [نمط، درجة، عنوان، سؤال، نقطة تفاوض]
+const RULES=[
+[/غير قابل[ةه]? للاسترداد|لا ت?سترد|لا يحق.*(استرداد|إلغاء)/,"r","مبلغ أو التزام لا يمكن استرجاعه","متى يُرد المبلغ إذا لم ينفّذ الطرف الآخر التزامه؟","اطلب رد الدفعة كاملة عند التأخر أو عدم المطابقة."],
+[/تلقائي/,"r","تجديد تلقائي","كيف ألغي التجديد، وما آخر موعد لذلك؟","اطلب أن يكون التجديد بموافقة مكتوبة."],
+[/دون إشعار|بدون إشعار|دون إخطار/,"r","تغيير دون إشعار","هل يمكن أن يتغير السعر بعد التوقيع؟","اطلب تثبيت السعر، وإشعارًا مكتوبًا قبل أي تعديل."],
+[/غرام[ةه]|شرط جزائي/,"r","غرامة أو شرط جزائي","ما الحد الأعلى للغرامة، وهل تسري على الطرفين؟","اطلب سقفًا للغرامة وأن تكون متبادلة."],
+[/دفعة مقدمة|مقدم[اً]{0,2} /,"a","دفعة مقدمة","ما الذي يضمن حقي في الدفعة المقدمة؟","اقترح تقليل الدفعة أو ربطها بمراحل التسليم."],
+[/خلال \d+ (يوم|أيام|ساع)/,"a","مهلة زمنية","من أي تاريخ تبدأ المهلة، وماذا يحدث إذا انتهت؟","اطلب تاريخًا محددًا بدل المدة المفتوحة."],
+[/رسوم|تكاليف إضافية/,"a","رسوم إضافية","ما كل الرسوم غير المذكورة في السعر؟","اطلب حصر الرسوم كتابة."],
+[/ضمان/,"a","شروط الضمان","ما الذي لا يغطيه الضمان؟","اطلب توضيح الاستثناءات ومدة الإصلاح."]];
+const NAMES={r:"خطر مرتفع",a:"تنبيه",g:"واضح/اعتيادي"};
+let found=[],filter="all";
+const norm=s=>s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٬/g,",").replace(/٪/g,"%").replace(/[\u064B-\u0652]/g,"");
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+const iso=s=>s.replace(/\d{4}-\d{1,2}-\d{1,2}/g,"\u2066$&\u2069");
+function analyze(){
+ const raw=$("t").value.trim();
+ const lines=raw.split(/\n+|[.؟!؛](?=\s|$)/).map(s=>s.trim()).filter(Boolean);
+ const n=norm(raw);
+ found=lines.map(line=>{const s=norm(line);let hit=RULES.filter(r=>r[0].test(s));
+  const neg=/لا (يوجد|توجد|تطبق|يتجدد)|دون غرامة|بدون غرامة/.test(s);
+  let lv=hit.some(h=>h[1]==="r")?"r":hit.length?"a":"g";
+  if(neg&&hit.length)lv="a";
+  return{line,lv,why:neg&&hit.length?"ورد نفي، تأكد من المعنى":hit.map(h=>h[2]).join("، "),hit:neg?[]:hit}});
+ const uniq=a=>[...new Set(a||[])];
+ const facts=[["رقم المستند",uniq(n.match(/\bP\d{4,}\b/g))],
+  ["التواريخ",uniq(n.match(/\d{4}[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[-\/]\d{1,2}[-\/]\d{4}/g))],
+  ["المبالغ",uniq(n.match(/\d[\d,]*(\.\d+)?\s*(ريال|ر\.س|SAR)/g))],
+  ["النسب",uniq(n.match(/\d+(\.\d+)?\s*%/g))],
+  ["المدد",uniq(n.match(/\d+\s*(يوما|يوم|أيام|شهرا|شهر|أشهر|سنة|سنوات)|سنة واحدة/g))],
+  ["الأطراف",uniq(lines.filter(l=>/^(المورد|المشتري|البائع|المؤجر|المستأجر|الطرف)[^:]*:/.test(l)))]];
+ $("facts").replaceChildren(...(raw?facts:[]).map(([k,v])=>{const d=el("div","","box");d.append(el("h3",k));const u=el("ul");(v.length?v:["لم يُعثر عليه"]).forEach(x=>{u.append(el("li",iso(x)))});d.append(u);return d}));
+ $("msg").textContent=raw?`تم التحليل: ${lines.length} بندًا.`:"الصق نصًا أو اختر العينة أولًا.";
+ drawRisks();drawAsk();
+}
+function drawRisks(){
+ const count=k=>found.filter(f=>f.lv===k).length;
+ $("filters").replaceChildren(...[["all",`الكل (${found.length})`],...["r","a","g"].map(k=>[k,`${NAMES[k]} (${count(k)})`])].map(([k,t])=>{const b=el("button",t);b.setAttribute("aria-pressed",filter===k);b.onclick=()=>{filter=k;drawRisks()};return b}));
+ const list=found.filter(f=>filter==="all"||f.lv===filter).sort((a,b)=>"rag".indexOf(a.lv)-"rag".indexOf(b.lv));
+ $("risks").replaceChildren(...list.map(f=>{const d=el("div","","box "+f.lv);d.append(el("b",NAMES[f.lv]+(f.why?": "+f.why:"")),el("p",iso(f.line)));return d}));
+ if(!list.length)$("risks").append(el("p",found.length?"لا توجد بنود بهذا التصنيف.":"تظهر البنود هنا بعد التحليل.","note"));
+}
+function drawAsk(){
+ const hits=[...new Set(found.flatMap(f=>f.hit))].sort((a,b)=>RULES.indexOf(a)-RULES.indexOf(b));
+ const qs=found.length?[...hits.map(h=>h[3]),"هل كل ما وُعدت به شفهيًا مكتوب في المستند؟","كيف يُنهى العقد، وأين تُحل الخلافات؟"]:[];
+ $("qs").replaceChildren(...qs.map(q=>{const l=el("label","","box"),c=el("input");c.type="checkbox";c.onchange=prog;l.append(c,el("span",q));return l}));
+ const u=el("ul");hits.forEach(h=>u.append(el("li",h[4])));
+ $("pts").replaceChildren(hits.length?u:el("p","لا توجد نقاط مقترحة حاليًا.","note"));
+ $("out").hidden=true;$("cm").textContent="";prog();
+}
+function prog(){const c=[...$("qs").querySelectorAll("input")];$("prog").textContent=c.length?`أُجيب ${c.filter(x=>x.checked).length} من ${c.length}`:"حلّل نصًا لتظهر الأسئلة."}
+$("run").onclick=()=>{filter="all";analyze()};
+$("sample").onclick=()=>{$("t").value=SAMPLE;filter="all";analyze()};
+$("clear").onclick=()=>{$("t").value="";filter="all";analyze();$("msg").textContent="تم المسح."};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView());
+$("copy").onclick=()=>{
+ const q=[...$("qs").querySelectorAll("span")].map(x=>"- "+x.textContent),p=[...$("pts").querySelectorAll("li")].map(x=>"- "+x.textContent);
+ if(!q.length){$("cm").textContent="لا يوجد ما يُنسخ. حلّل نصًا أولًا.";return}
+ const text=["أسئلة قبل التوقيع (تجريبي):",...q,"","نقاط التفاوض:",...p].join("\n");
+ const fail=()=>{const o=$("out");o.hidden=false;o.value=text;o.select();$("cm").textContent="تعذر النسخ التلقائي. النص محدد بالأسفل، انسخه."};
+ try{navigator.clipboard.writeText(text).then(()=>$("cm").textContent="تم النسخ.",fail)}catch(e){fail()}
+};
+$("t").value=SAMPLE;analyze();
+</script>
+</html>
